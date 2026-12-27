@@ -23,11 +23,27 @@ public sealed class DataService
         _statePath = Path.Combine(appData, "user-state.json");
     }
 
+    private string? ReadDataJson(string fileName)
+    {
+        var path = Path.Combine(_dataDir, fileName);
+        if (File.Exists(path))
+            return File.ReadAllText(path);
+
+        var asm = System.Reflection.Assembly.GetExecutingAssembly();
+        var resourceName = asm.GetManifestResourceNames()
+            .FirstOrDefault(n => n.EndsWith("." + fileName, StringComparison.OrdinalIgnoreCase));
+        if (resourceName == null) return null;
+
+        using var stream = asm.GetManifestResourceStream(resourceName);
+        if (stream == null) return null;
+        using var reader = new StreamReader(stream);
+        return reader.ReadToEnd();
+    }
+
     public List<ExamBlueprint> LoadBlueprints()
     {
-        var path = Path.Combine(_dataDir, "exam-blueprints.json");
-        if (!File.Exists(path)) return new List<ExamBlueprint>();
-        var json = File.ReadAllText(path);
+        var json = ReadDataJson("exam-blueprints.json");
+        if (string.IsNullOrWhiteSpace(json)) return new List<ExamBlueprint>();
         return JsonSerializer.Deserialize<List<ExamBlueprint>>(json, JsonOptions) ?? new List<ExamBlueprint>();
     }
 
@@ -36,9 +52,8 @@ public sealed class DataService
         var all = new List<Question>();
         foreach (var file in new[] { "ccao-f-questions.json", "ccdv-f-questions.json" })
         {
-            var path = Path.Combine(_dataDir, file);
-            if (!File.Exists(path)) continue;
-            var json = File.ReadAllText(path);
+            var json = ReadDataJson(file);
+            if (string.IsNullOrWhiteSpace(json)) continue;
             var list = JsonSerializer.Deserialize<List<Question>>(json, JsonOptions);
             if (list != null) all.AddRange(list);
         }
