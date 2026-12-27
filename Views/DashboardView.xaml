@@ -1,0 +1,224 @@
+<UserControl x:Class="ClaudeCertStudio.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Margin="28,24,28,32">
+      <!-- Header row -->
+      <DockPanel Margin="0,0,0,22">
+        <StackPanel>
+          <TextBlock Text="Certification Prep Studio" Style="{StaticResource Text.Caption}" Margin="0,0,0,4"/>
+          <TextBlock Text="{Binding ActiveBlueprint.Title}" Style="{StaticResource Text.Display}" TextWrapping="Wrap"/>
+          <TextBlock Margin="0,6,0,0" Style="{StaticResource Text.Muted}" TextWrapping="Wrap"
+                     Text="{Binding ActiveBlueprint.TargetAudience}"/>
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0,0,0">
+          <Button Style="{StaticResource Button.Soft}" Margin="0,0,10,0" Command="{Binding OpenStudyModeCommand}" CommandParameter="All">
+            <StackPanel Orientation="Horizontal">
+              <Path Style="{StaticResource Icon.Sm}" Data="{StaticResource Icon.BookOpen}" Margin="0,0,8,0"/>
+              <TextBlock Text="Tutor Study"/>
+            </StackPanel>
+          </Button>
+          <Button Style="{StaticResource Button.Primary}" Command="{Binding QuickLaunchExamCommand}" CommandParameter="Full">
+            <StackPanel Orientation="Horizontal">
+              <Path Style="{StaticResource Icon.Sm}" Data="{StaticResource Icon.ShieldCheck}" Margin="0,0,8,0"/>
+              <TextBlock Text="Launch Pearson VUE Mock"/>
+            </StackPanel>
+          </Button>
+        </StackPanel>
+      </DockPanel>
+
+      <!-- Exam switcher cards -->
+      <UniformGrid Columns="2" Margin="0,0,0,20">
+        <!-- CCAO-F card -->
+        <Button Margin="0,0,8,0" Padding="0" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"
+                Background="Transparent" BorderThickness="0"
+                Command="{Binding SwitchExamCommand}" CommandParameter="CCAO-F">
+          <Border CornerRadius="{StaticResource Radius.Lg}" Padding="20"
+                  Background="{DynamicResource Brush.Surface}" BorderThickness="1.5">
+            <Border.Style>
+              <Style TargetType="Border">
+                <Setter Property="BorderBrush" Value="{DynamicResource Brush.Border}"/>
+                <Style.Triggers>
+                  <DataTrigger Binding="{Binding IsCcaoActive}" Value="True">
+                    <Setter Property="BorderBrush" Value="{DynamicResource Brush.Accent}"/>
+                    <Setter Property="Background" Value="{DynamicResource Brush.SurfaceRaised}"/>
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </Border.Style>
+            <StackPanel>
+              <DockPanel Margin="0,0,0,8">
+                <Border CornerRadius="{StaticResource Radius.Pill}" Background="{DynamicResource Brush.AccentSoft}" Padding="10,3">
+                  <TextBlock Text="CCAO-F · v1.1" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource Brush.Accent}"/>
+                </Border>
+                <TextBlock DockPanel.Dock="Right" Text="70 Qs · 120 min · $99" Style="{StaticResource Text.Caption}" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+              </DockPanel>
+              <TextBlock Text="Claude Certified Associate – Foundations" Style="{StaticResource Text.Subtitle}"/>
+              <TextBlock Text="6 business &amp; governance domains · Pass 720 / 1000" Style="{StaticResource Text.Caption}" Margin="0,4,0,0"/>
+            </StackPanel>
+          </Border>
+        </Button>
+
+        <!-- CCDV-F card -->
+        <Button Margin="8,0,0,0" Padding="0" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"
+                Background="Transparent" BorderThickness="0"
+                Command="{Binding SwitchExamCommand}" CommandParameter="CCDV-F">
+          <Border CornerRadius="{StaticResource Radius.Lg}" Padding="20"
+                  Background="{DynamicResource Brush.Surface}" BorderThickness="1.5">
+            <Border.Style>
+              <Style TargetType="Border">
+                <Setter Property="BorderBrush" Value="{DynamicResource Brush.Border}"/>
+                <Style.Triggers>
+                  <DataTrigger Binding="{Binding IsCcdvActive}" Value="True">
+                    <Setter Property="BorderBrush" Value="{DynamicResource Brush.Accent}"/>
+                    <Setter Property="Background" Value="{DynamicResource Brush.SurfaceRaised}"/>
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </Border.Style>
+            <StackPanel>
+              <DockPanel Margin="0,0,0,8">
+                <Border CornerRadius="{StaticResource Radius.Pill}" Background="{DynamicResource Brush.AccentSoft}" Padding="10,3">
+                  <TextBlock Text="CCDV-F · v1.1" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource Brush.Accent}"/>
+                </Border>
+                <TextBlock DockPanel.Dock="Right" Text="70 Qs · 120 min · $125" Style="{StaticResource Text.Caption}" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+              </DockPanel>
+              <TextBlock Text="Claude Certified Developer – Foundations" Style="{StaticResource Text.Subtitle}"/>
+              <TextBlock Text="8 engineering, API, MCP &amp; agent domains · Pass 720 / 1000" Style="{StaticResource Text.Caption}" Margin="0,4,0,0"/>
+            </StackPanel>
+          </Border>
+        </Button>
+      </UniformGrid>
+
+      <!-- KPI Metrics -->
+      <UniformGrid Columns="4" Margin="0,0,0,22">
+        <Border CornerRadius="{StaticResource Radius.Lg}" Background="{DynamicResource Brush.Surface}"
+                BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" Padding="18" Margin="0,0,8,0">
+          <StackPanel>
+            <TextBlock Text="Estimated Score" Style="{StaticResource Text.Caption}"/>
+            <TextBlock Text="{Binding EstimatedReadinessScore}" Style="{StaticResource Text.Figure}" FontSize="28" FontWeight="Bold" Margin="0,6,0,2" Foreground="{DynamicResource Brush.Accent}"/>
+            <TextBlock Text="{Binding ReadinessBadge}" Style="{StaticResource Text.Caption}"/>
+          </StackPanel>
+        </Border>
+        <Border CornerRadius="{StaticResource Radius.Lg}" Background="{DynamicResource Brush.Surface}"
+                BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" Padding="18" Margin="6,0,6,0">
+          <StackPanel>
+            <TextBlock Text="Questions Practiced" Style="{StaticResource Text.Caption}"/>
+            <StackPanel Orientation="Horizontal" Margin="0,6,0,2">
+              <TextBlock Text="{Binding AnsweredUniqueCount}" Style="{StaticResource Text.Figure}" FontSize="28" FontWeight="Bold"/>
+              <TextBlock Text=" / " Style="{StaticResource Text.Muted}" FontSize="20" VerticalAlignment="Bottom" Margin="0,0,0,3"/>
+              <TextBlock Text="{Binding ActiveExamQuestionCount}" Style="{StaticResource Text.Figure}" Foreground="{DynamicResource Brush.TextMuted}" FontSize="20" VerticalAlignment="Bottom" Margin="0,0,0,3"/>
+            </StackPanel>
+            <TextBlock Text="Unique scenario items" Style="{StaticResource Text.Caption}"/>
+          </StackPanel>
+        </Border>
+        <Border CornerRadius="{StaticResource Radius.Lg}" Background="{DynamicResource Brush.Surface}"
+                BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" Padding="18" Margin="6,0,6,0">
+          <StackPanel>
+            <TextBlock Text="Overall Accuracy" Style="{StaticResource Text.Caption}"/>
+            <StackPanel Orientation="Horizontal" Margin="0,6,0,2">
+              <TextBlock Text="{Binding AccuracyPercent}" Style="{StaticResource Text.Figure}" FontSize="28" FontWeight="Bold"/>
+              <TextBlock Text="%" FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource Brush.TextMuted}" VerticalAlignment="Bottom" Margin="2,0,0,4"/>
+            </StackPanel>
+            <TextBlock Text="Target ≥ 72% (720 scaled)" Style="{StaticResource Text.Caption}"/>
+          </StackPanel>
+        </Border>
+        <Border CornerRadius="{StaticResource Radius.Lg}" Background="{DynamicResource Brush.Surface}"
+                BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" Padding="18" Margin="8,0,0,0">
+          <StackPanel>
+            <TextBlock Text="Saved for Review" Style="{StaticResource Text.Caption}"/>
+            <StackPanel Orientation="Horizontal" Margin="0,6,0,2">
+              <TextBlock Text="{Binding WeakCount}" Style="{StaticResource Text.Figure}" FontSize="28" FontWeight="Bold" Foreground="{DynamicResource Brush.Warning}"/>
+              <TextBlock Text=" weak  ·  " Style="{StaticResource Text.Caption}" VerticalAlignment="Bottom" Margin="0,0,0,6"/>
+              <TextBlock Text="{Binding BookmarkedCount}" Style="{StaticResource Text.Figure}" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Bottom" Margin="0,0,0,4"/>
+              <TextBlock Text=" saved" Style="{StaticResource Text.Caption}" VerticalAlignment="Bottom" Margin="0,0,0,6"/>
+            </StackPanel>
+            <TextBlock Text="Ready for targeted drills" Style="{StaticResource Text.Caption}"/>
+          </StackPanel>
+        </Border>
+      </UniformGrid>
+
+      <!-- Main split: Domains + Quick actions -->
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="1.65*"/>
+          <ColumnDefinition Width="20"/>
+          <ColumnDefinition Width="1*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" CornerRadius="{StaticResource Radius.Lg}" Background="{DynamicResource Brush.Surface}"
+                BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" Padding="22">
+          <StackPanel>
+            <DockPanel Margin="0,0,0,14">
+              <TextBlock Text="Official Blueprint Domains" Style="{StaticResource Text.Title}"/>
+              <TextBlock DockPanel.Dock="Right" Text="Weight &amp; Mastery" Style="{StaticResource Text.Caption}" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+            </DockPanel>
+            <ItemsControl ItemsSource="{Binding DashboardDomainSummaries}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <StackPanel Margin="0,0,0,14">
+                    <DockPanel Margin="0,0,0,6">
+                      <StackPanel Orientation="Horizontal">
+                        <Border CornerRadius="{StaticResource Radius.Sm}" Background="{DynamicResource Brush.AccentSoft}" Padding="6,2" Margin="0,0,8,0">
+                          <TextBlock Text="{Binding DomainId}" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource Brush.Accent}"/>
+                        </Border>
+                        <TextBlock Text="{Binding DomainName}" FontWeight="Medium" FontSize="13"/>
+                      </StackPanel>
+                      <TextBlock DockPanel.Dock="Right" HorizontalAlignment="Right" Style="{StaticResource Text.Caption}">
+                        <Run Text="{Binding WeightPercent, Mode=OneWay}" FontWeight="SemiBold"/><Run Text="% weight  ·  "/><Run Text="{Binding Percent, Mode=OneWay}"/><Run Text="% acc"/>
+                      </TextBlock>
+                    </DockPanel>
+                    <ProgressBar Minimum="0" Maximum="100" Value="{Binding Percent, Mode=OneWay}" Height="7"/>
+                  </StackPanel>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </Border>
+
+        <Border Grid.Column="2" CornerRadius="{StaticResource Radius.Lg}" Background="{DynamicResource Brush.Surface}"
+                BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" Padding="22">
+          <StackPanel>
+            <TextBlock Text="Quick Practice" Style="{StaticResource Text.Title}" Margin="0,0,0,14"/>
+            <Button Style="{StaticResource Button.Primary}" HorizontalContentAlignment="Left" Margin="0,0,0,10" Height="44"
+                    Command="{Binding QuickLaunchExamCommand}" CommandParameter="Quick">
+              <StackPanel Orientation="Horizontal">
+                <Path Style="{StaticResource Icon.Sm}" Data="{StaticResource Icon.Clock}" Margin="0,0,10,0"/>
+                <TextBlock Text="Quick 15-Question Sprint (26m)"/>
+              </StackPanel>
+            </Button>
+            <Button Style="{StaticResource Button.Secondary}" HorizontalContentAlignment="Left" Margin="0,0,0,10" Height="44"
+                    Command="{Binding QuickLaunchExamCommand}" CommandParameter="Half">
+              <StackPanel Orientation="Horizontal">
+                <Path Style="{StaticResource Icon.Sm}" Data="{StaticResource Icon.ShieldCheck}" Margin="0,0,10,0"/>
+                <TextBlock Text="Half Mock Exam (35 Qs · 60m)"/>
+              </StackPanel>
+            </Button>
+            <Button Style="{StaticResource Button.Secondary}" HorizontalContentAlignment="Left" Margin="0,0,0,10" Height="44"
+                    Command="{Binding OpenStudyModeCommand}" CommandParameter="Weak">
+              <StackPanel Orientation="Horizontal">
+                <Path Style="{StaticResource Icon.Sm}" Data="{StaticResource Icon.Refresh}" Margin="0,0,10,0"/>
+                <TextBlock Text="Review Weak Questions"/>
+              </StackPanel>
+            </Button>
+            <Button Style="{StaticResource Button.Secondary}" HorizontalContentAlignment="Left" Margin="0,0,0,18" Height="44"
+                    Command="{Binding OpenStudyModeCommand}" CommandParameter="Bookmarked">
+              <StackPanel Orientation="Horizontal">
+                <Path Style="{StaticResource Icon.Sm}" Data="{StaticResource Icon.Bookmark}" Margin="0,0,10,0"/>
+                <TextBlock Text="Study Bookmarked Items"/>
+              </StackPanel>
+            </Button>
+
+            <Border CornerRadius="{StaticResource Radius.Md}" Background="{DynamicResource Brush.SurfaceRaised}" Padding="14">
+              <StackPanel>
+                <TextBlock Text="Exam Format" FontWeight="SemiBold" FontSize="12.5" Margin="0,0,0,4"/>
+                <TextBlock Text="{Binding ActiveBlueprint.DeliveryPlatform}" Style="{StaticResource Text.Caption}" TextWrapping="Wrap"/>
+                <TextBlock Text="{Binding ActiveBlueprint.RetakePolicy}" Style="{StaticResource Text.Caption}" TextWrapping="Wrap" Margin="0,6,0,0"/>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </Border>
+      </Grid>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

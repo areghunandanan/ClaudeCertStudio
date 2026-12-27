@@ -1,0 +1,76 @@
+<UserControl x:Class="ClaudeCertStudio.Views.FlashcardsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Grid Margin="28,24,28,28">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+
+    <DockPanel Grid.Row="0" Margin="0,0,0,18">
+      <StackPanel>
+        <TextBlock Text="Active Recall Flashcards" Style="{StaticResource Text.Title}"/>
+        <TextBlock Text="Click the card to reveal the answer &amp; exam rationale" Style="{StaticResource Text.Caption}" Margin="0,2,0,0"/>
+      </StackPanel>
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+        <TextBlock Text="{Binding FlashProgressText}" Style="{StaticResource Text.Figure}" FontWeight="SemiBold"
+                   Foreground="{DynamicResource Brush.TextMuted}" VerticalAlignment="Center" Margin="0,0,14,0"/>
+        <Button Style="{StaticResource Button.Secondary}" Command="{Binding ShuffleFlashCommand}">
+          <StackPanel Orientation="Horizontal">
+            <Path Style="{StaticResource Icon.Sm}" Data="{StaticResource Icon.Shuffle}" Margin="0,0,6,0"/>
+            <TextBlock Text="Shuffle"/>
+          </StackPanel>
+        </Button>
+      </StackPanel>
+    </DockPanel>
+
+    <!-- Card surface -->
+    <Grid Grid.Row="1" MaxWidth="780" HorizontalAlignment="Stretch" VerticalAlignment="Center" MinHeight="380">
+      <Border CornerRadius="{StaticResource Radius.Lg}" Background="{DynamicResource Brush.Surface}" Effect="{StaticResource Elevation.1}"/>
+      <Button Background="Transparent" BorderThickness="0" Padding="0" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"
+              Command="{Binding FlipFlashcardCommand}" Cursor="Hand">
+        <Border CornerRadius="{StaticResource Radius.Lg}" Background="{DynamicResource Brush.Surface}"
+                BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1.5" Padding="36">
+          <Grid>
+            <!-- Front -->
+            <StackPanel Visibility="{Binding FlashFlipped, Converter={StaticResource InvBoolToVis}}" VerticalAlignment="Center">
+              <WrapPanel Margin="0,0,0,14">
+                <Border CornerRadius="{StaticResource Radius.Pill}" Background="{DynamicResource Brush.AccentSoft}" Padding="10,3" Margin="0,0,8,0">
+                  <TextBlock Text="{Binding CurrentFlashcard.DomainId}" FontWeight="SemiBold" FontSize="12" Foreground="{DynamicResource Brush.Accent}"/>
+                </Border>
+                <TextBlock Text="{Binding CurrentFlashcard.DomainName}" Style="{StaticResource Text.Caption}" VerticalAlignment="Center"/>
+              </WrapPanel>
+              <TextBlock Text="{Binding CurrentFlashcard.ScenarioTitle}" Style="{StaticResource Text.Title}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+              <TextBlock Text="{Binding CurrentFlashcard.ScenarioContext}" TextWrapping="Wrap" LineHeight="22" Foreground="{DynamicResource Brush.TextMuted}" Margin="0,0,0,16"/>
+              <TextBlock Text="{Binding CurrentFlashcard.Stem}" FontSize="16" FontWeight="SemiBold" LineHeight="24" TextWrapping="Wrap"/>
+              <TextBlock Text="Tap card to flip for answer" Style="{StaticResource Text.Caption}" HorizontalAlignment="Center" Margin="0,28,0,0"/>
+            </StackPanel>
+
+            <!-- Back -->
+            <StackPanel Visibility="{Binding FlashFlipped, Converter={StaticResource BoolToVis}}" VerticalAlignment="Center">
+              <Border CornerRadius="{StaticResource Radius.Pill}" Background="{DynamicResource Brush.SuccessSoft}"
+                      Padding="12,4" HorizontalAlignment="Left" Margin="0,0,0,14">
+                <TextBlock FontWeight="Bold" FontSize="13" Foreground="{DynamicResource Brush.Success}">
+                  <Run Text="Answer: "/><Run Text="{Binding CurrentFlashcard.CorrectDisplay, Mode=OneWay}"/>
+                </TextBlock>
+              </Border>
+              <TextBlock Text="{Binding CurrentFlashcard.Rationale}" FontSize="15.5" LineHeight="24" TextWrapping="Wrap" Margin="0,0,0,18"/>
+              <Border CornerRadius="{StaticResource Radius.Md}" Background="{DynamicResource Brush.SurfaceRaised}" Padding="14">
+                <TextBlock Text="{Binding CurrentFlashcard.ReferenceNote}" Style="{StaticResource Text.Caption}" TextWrapping="Wrap"/>
+              </Border>
+            </StackPanel>
+          </Grid>
+        </Border>
+      </Button>
+    </Grid>
+
+    <!-- Controls -->
+    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,0">
+      <Button Style="{StaticResource Button.Secondary}" Command="{Binding PrevFlashCommand}" Margin="0,0,10,0" MinWidth="110" Content="Previous"/>
+      <Button Style="{StaticResource Button.Soft}" Command="{Binding MarkFlashReviewCommand}" Margin="0,0,10,0" MinWidth="135" Content="Review Again"/>
+      <Button Style="{StaticResource Button.Primary}" Command="{Binding MarkFlashKnownCommand}" Margin="0,0,10,0" MinWidth="135" Content="I Know This"/>
+      <Button Style="{StaticResource Button.Secondary}" Command="{Binding NextFlashCommand}" MinWidth="110" Content="Next"/>
+    </StackPanel>
+  </Grid>
+</UserControl>

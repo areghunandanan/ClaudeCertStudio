@@ -1,0 +1,540 @@
+<UserControl x:Class="ClaudeCertStudio.Views.ExamSimulatorView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:ClaudeCertStudio.Controls">
+  <Grid>
+    <!-- ==================== PHASE 1: SETUP & CANDIDATE BRIEFING ==================== -->
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Visibility="{Binding Simulator.IsSetup, Converter={StaticResource BoolToVis}}">
+      <StackPanel Margin="28,24,28,32" MaxWidth="920" HorizontalAlignment="Left">
+        <Border CornerRadius="{StaticResource Radius.Pill}" Background="{DynamicResource Brush.AccentSoft}"
+                Padding="12,4" HorizontalAlignment="Left" Margin="0,0,0,10">
+          <TextBlock Text="Pearson VUE · OnVUE Style Exam Simulator" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource Brush.Accent}"/>
+        </Border>
+        <TextBlock Text="{Binding ActiveBlueprint.Title}" Style="{StaticResource Text.Display}" TextWrapping="Wrap"/>
+        <TextBlock Text="Simulates the closed-book split-pane layout, countdown timer, Flag for Review, option strikethrough, digital whiteboard, Item Review screen, and 100–1000 scaled score report (passing: 720)."
+                   Style="{StaticResource Text.Muted}" TextWrapping="Wrap" Margin="0,6,0,22"/>
+
+        <!-- Presets -->
+        <TextBlock Text="Choose Exam Mode" Style="{StaticResource Text.Subtitle}" Margin="0,0,0,10"/>
+        <UniformGrid Columns="4" Margin="0,0,0,18">
+          <Button Margin="0,0,8,0" Height="82" Padding="14" HorizontalContentAlignment="Left"
+                  Command="{Binding Simulator.SetPresetCommand}" CommandParameter="Full">
+            <StackPanel>
+              <TextBlock Text="Full Mock" FontWeight="Bold" FontSize="14"/>
+              <TextBlock Text="70 Qs · 120 min" Style="{StaticResource Text.Caption}" Margin="0,4,0,0"/>
+            </StackPanel>
+          </Button>
+          <Button Margin="4,0,4,0" Height="82" Padding="14" HorizontalContentAlignment="Left"
+                  Command="{Binding Simulator.SetPresetCommand}" CommandParameter="Half">
+            <StackPanel>
+              <TextBlock Text="Half Mock" FontWeight="Bold" FontSize="14"/>
+              <TextBlock Text="35 Qs · 60 min" Style="{StaticResource Text.Caption}" Margin="0,4,0,0"/>
+            </StackPanel>
+          </Button>
+          <Button Margin="4,0,4,0" Height="82" Padding="14" HorizontalContentAlignment="Left"
+                  Command="{Binding Simulator.SetPresetCommand}" CommandParameter="Quick">
+            <StackPanel>
+              <TextBlock Text="Quick Sprint" FontWeight="Bold" FontSize="14"/>
+              <TextBlock Text="15 Qs · 26 min" Style="{StaticResource Text.Caption}" Margin="0,4,0,0"/>
+            </StackPanel>
+          </Button>
+          <Button Margin="8,0,0,0" Height="82" Padding="14" HorizontalContentAlignment="Left"
+                  Command="{Binding Simulator.SetPresetCommand}" CommandParameter="Domain">
+            <StackPanel>
+              <TextBlock Text="Domain Drill" FontWeight="Bold" FontSize="14"/>
+              <TextBlock Text="Single domain focus" Style="{StaticResource Text.Caption}" Margin="0,4,0,0"/>
+            </StackPanel>
+          </Button>
+        </UniformGrid>
+
+        <!-- Domain picker when Domain preset selected -->
+        <DockPanel Margin="0,0,0,18" Visibility="{Binding Simulator.IsDomainPreset, Converter={StaticResource BoolToVis}}">
+          <TextBlock Text="Target Domain:" VerticalAlignment="Center" Margin="0,0,12,0" FontWeight="Medium"/>
+          <ComboBox Width="340" ItemsSource="{Binding Simulator.SetupDomains}"
+                    SelectedValuePath="Id" SelectedValue="{Binding Simulator.SelectedDomainId}">
+            <ComboBox.ItemTemplate>
+              <DataTemplate>
+                <TextBlock>
+                  <Run Text="{Binding Id, Mode=OneWay}" FontWeight="Bold"/><Run Text=" — "/><Run Text="{Binding Name, Mode=OneWay}"/>
+                  <Run Text=" (" Foreground="{DynamicResource Brush.TextFaint}"/><Run Text="{Binding WeightPercent, Mode=OneWay}" Foreground="{DynamicResource Brush.TextFaint}"/><Run Text="%)" Foreground="{DynamicResource Brush.TextFaint}"/>
+                </TextBlock>
+              </DataTemplate>
+            </ComboBox.ItemTemplate>
+          </ComboBox>
+        </DockPanel>
+
+        <!-- Briefing Card -->
+        <Border CornerRadius="{StaticResource Radius.Lg}" Background="{DynamicResource Brush.Surface}"
+                BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" Padding="24" Margin="0,0,0,22">
+          <StackPanel>
+            <TextBlock Text="Candidate Briefing &amp; Exam Rules" Style="{StaticResource Text.Subtitle}" Margin="0,0,0,12"/>
+            <UniformGrid Columns="3" Margin="0,0,0,16">
+              <StackPanel>
+                <TextBlock Text="Passing Scaled Score" Style="{StaticResource Text.Caption}"/>
+                <TextBlock Text="720 / 1,000" FontWeight="Bold" FontSize="16" Margin="0,2,0,0"/>
+              </StackPanel>
+              <StackPanel>
+                <TextBlock Text="Active Preset" Style="{StaticResource Text.Caption}"/>
+                <TextBlock Text="{Binding Simulator.SelectedPreset}" FontWeight="Bold" FontSize="16" Margin="0,2,0,0"/>
+              </StackPanel>
+              <StackPanel>
+                <TextBlock Text="Delivery Simulation" Style="{StaticResource Text.Caption}"/>
+                <TextBlock Text="OnVUE Split-Pane" FontWeight="Bold" FontSize="16" Margin="0,2,0,0"/>
+              </StackPanel>
+            </UniformGrid>
+            <TextBlock Text="• Left pane displays the scenario/code block (selectable text + highlight notes). Right pane displays the question stem and options with strikethrough elimination."
+                       Style="{StaticResource Text.Caption}" TextWrapping="Wrap" Margin="0,0,0,4"/>
+            <TextBlock Text="• Multi-response items explicitly state how many options to select. No partial credit is awarded, matching Anthropic's certification scoring."
+                       Style="{StaticResource Text.Caption}" TextWrapping="Wrap" Margin="0,0,0,4"/>
+            <TextBlock Text="• Built-in Digital Whiteboard supports both freehand mouse drawing and typed notes."
+                       Style="{StaticResource Text.Caption}" TextWrapping="Wrap" Margin="0,0,0,14"/>
+            <CheckBox Style="{StaticResource Toggle.Switch}" IsChecked="{Binding Simulator.StrictMode}"
+                      Content="Strict closed-book mode (disable Pause button, match real OnVUE pacing)"/>
+          </StackPanel>
+        </Border>
+
+        <Button Style="{StaticResource Button.Primary}" Height="46" MinWidth="220" HorizontalAlignment="Left"
+                Command="{Binding Simulator.StartExamCommand}">
+          <StackPanel Orientation="Horizontal">
+            <Path Style="{StaticResource Icon.Sm}" Data="{StaticResource Icon.ShieldCheck}" Margin="0,0,8,0"/>
+            <TextBlock Text="Begin Simulated Exam" FontWeight="SemiBold"/>
+          </StackPanel>
+        </Button>
+      </StackPanel>
+    </ScrollViewer>
+
+    <!-- ==================== PHASES 2, 3, 5: FULL EXAM CHROME ==================== -->
+    <DockPanel Visibility="{Binding Simulator.IsFullScreenExamChrome, Converter={StaticResource BoolToVis}}">
+      <!-- Top Exam Header (Pearson VUE Bar) -->
+      <Border DockPanel.Dock="Top" Background="{DynamicResource Brush.ExamHeader}" Padding="18,10">
+        <DockPanel>
+          <StackPanel VerticalAlignment="Center">
+            <TextBlock Text="{Binding Simulator.ExamTitle}" Foreground="White" FontWeight="SemiBold" FontSize="13.5"/>
+            <TextBlock Text="{Binding Simulator.SessionModeLabel}" Foreground="{DynamicResource Brush.ExamHeaderSub}" FontSize="11.5"/>
+          </StackPanel>
+
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
+            <!-- Font size -->
+            <Button Style="{StaticResource Button.ExamTop}" Margin="0,0,6,0" Command="{Binding Simulator.DecreaseFontCommand}" Content="A−" ToolTip="Decrease text size"/>
+            <Button Style="{StaticResource Button.ExamTop}" Margin="0,0,10,0" Command="{Binding Simulator.IncreaseFontCommand}" Content="A+" ToolTip="Increase text size"/>
+            <!-- Whiteboard -->
+            <Button Style="{StaticResource Button.ExamTop}" Margin="0,0,10,0" Command="{Binding Simulator.ToggleWhiteboardCommand}">
+              <StackPanel Orientation="Horizontal">
+                <Path Data="{StaticResource Icon.Edit}" Width="13" Height="13" Stretch="Uniform" Stroke="White" StrokeThickness="1.7" Margin="0,0,6,0"/>
+                <TextBlock Text="Whiteboard"/>
+              </StackPanel>
+            </Button>
+            <!-- Pause (when non-strict) -->
+            <Button Style="{StaticResource Button.ExamTop}" Margin="0,0,10,0"
+                    Visibility="{Binding Simulator.StrictMode, Converter={StaticResource InvBoolToVis}}"
+                    Command="{Binding Simulator.TogglePauseCommand}" Content="{Binding Simulator.PauseButtonText}"/>
+            <!-- Hide/Show timer -->
+            <Button Style="{StaticResource Button.ExamTop}" Margin="0,0,10,0" Command="{Binding Simulator.ToggleTimerCommand}">
+              <StackPanel Orientation="Horizontal">
+                <Path Data="{StaticResource Icon.Clock}" Width="13" Height="13" Stretch="Uniform" Stroke="White" StrokeThickness="1.7" Margin="0,0,6,0"/>
+                <TextBlock Text="{Binding Simulator.TimeRemainingText}" FontFamily="{StaticResource Font.Mono}" FontWeight="SemiBold"
+                           Visibility="{Binding Simulator.HideTimer, Converter={StaticResource InvBoolToVis}}"/>
+                <TextBlock Text="Show Time" Visibility="{Binding Simulator.HideTimer, Converter={StaticResource BoolToVis}}"/>
+              </StackPanel>
+            </Button>
+            <Button Style="{StaticResource Button.ExamTop}" Command="{Binding Simulator.ConfirmExitCommand}" Content="Exit"
+                    Visibility="{Binding Simulator.IsAnswerReview, Converter={StaticResource InvBoolToVis}}"/>
+            <Button Style="{StaticResource Button.ExamTop}" Command="{Binding Simulator.BackToReportCommand}" Content="Back to Report"
+                    Visibility="{Binding Simulator.IsAnswerReview, Converter={StaticResource BoolToVis}}"/>
+          </StackPanel>
+        </DockPanel>
+      </Border>
+
+      <!-- Bottom Exam Bar (Active & AnswerReview) -->
+      <Border DockPanel.Dock="Bottom" Background="{DynamicResource Brush.SurfaceRaised}"
+              BorderBrush="{DynamicResource Brush.Border}" BorderThickness="0,1,0,0" Padding="18,10">
+        <DockPanel>
+          <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <Button Style="{StaticResource Button.Secondary}" Command="{Binding Simulator.ToggleNavigatorCommand}" Margin="0,0,10,0">
+              <StackPanel Orientation="Horizontal">
+                <Path Style="{StaticResource Icon.Sm}" Data="{StaticResource Icon.Grid}" Margin="0,0,6,0"/>
+                <TextBlock Text="Navigator"/>
+              </StackPanel>
+            </Button>
+            <Button Style="{StaticResource Button.Secondary}" Command="{Binding Simulator.ToggleFlagCommand}"
+                    Visibility="{Binding Simulator.IsActive, Converter={StaticResource BoolToVis}}">
+              <StackPanel Orientation="Horizontal">
+                <Path Style="{StaticResource Icon.Sm}" Data="{StaticResource Icon.Flag}" Margin="0,0,6,0"/>
+                <TextBlock>
+                  <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                      <Setter Property="Text" Value="Flag for Review"/>
+                      <Style.Triggers>
+                        <DataTrigger Binding="{Binding Simulator.CurrentItem.IsFlagged}" Value="True">
+                          <Setter Property="Text" Value="Flagged ✓"/>
+                          <Setter Property="Foreground" Value="{DynamicResource Brush.Flagged}"/>
+                          <Setter Property="FontWeight" Value="SemiBold"/>
+                        </DataTrigger>
+                      </Style.Triggers>
+                    </Style>
+                  </TextBlock.Style>
+                </TextBlock>
+              </StackPanel>
+            </Button>
+            <TextBlock Text="{Binding Simulator.ProgressText}" Style="{StaticResource Text.Figure}" FontWeight="SemiBold"
+                       Foreground="{DynamicResource Brush.TextMuted}" VerticalAlignment="Center" Margin="16,0,0,0"/>
+          </StackPanel>
+
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Style="{StaticResource Button.Secondary}" Margin="0,0,8,0"
+                    Visibility="{Binding Simulator.IsActive, Converter={StaticResource BoolToVis}}"
+                    Command="{Binding Simulator.OpenReviewCommand}" Content="Item Review Screen"/>
+            <Button Style="{StaticResource Button.Secondary}" Margin="0,0,8,0"
+                    IsEnabled="{Binding Simulator.CanGoBack}" Command="{Binding Simulator.PrevCommand}" Content="Previous"/>
+            <Button Style="{StaticResource Button.Primary}" Command="{Binding Simulator.NextCommand}"
+                    Content="{Binding Simulator.NextButtonLabel}"/>
+          </StackPanel>
+        </DockPanel>
+      </Border>
+
+      <!-- Main Body -->
+      <Grid Background="{DynamicResource Brush.Bg}">
+        <!-- ACTIVE QUESTION / ANSWER REVIEW SPLIT-PANE -->
+        <Grid>
+          <Grid.Style>
+            <Style TargetType="Grid">
+              <Setter Property="Visibility" Value="Collapsed"/>
+              <Style.Triggers>
+                <DataTrigger Binding="{Binding Simulator.IsActive}" Value="True">
+                  <Setter Property="Visibility" Value="Visible"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Simulator.IsAnswerReview}" Value="True">
+                  <Setter Property="Visibility" Value="Visible"/>
+                </DataTrigger>
+              </Style.Triggers>
+            </Style>
+          </Grid.Style>
+
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1*"/>
+            <ColumnDefinition Width="1"/>
+            <ColumnDefinition Width="1.25*"/>
+          </Grid.ColumnDefinitions>
+
+          <!-- Left Pane: Scenario Context & Highlight Note -->
+          <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto" Padding="24" Background="{DynamicResource Brush.Surface}">
+            <StackPanel>
+              <WrapPanel Margin="0,0,0,10">
+                <Border CornerRadius="{StaticResource Radius.Pill}" Background="{DynamicResource Brush.AccentSoft}" Padding="10,3" Margin="0,0,6,4">
+                  <TextBlock Text="{Binding Simulator.CurrentItem.Question.Id}" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource Brush.Accent}"/>
+                </Border>
+                <Border CornerRadius="{StaticResource Radius.Pill}" Background="{DynamicResource Brush.SurfaceSunken}" Padding="10,3" Margin="0,0,6,4">
+                  <TextBlock Text="{Binding Simulator.CurrentItem.Question.DomainId}" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource Brush.TextMuted}"/>
+                </Border>
+              </WrapPanel>
+              <TextBlock Text="{Binding Simulator.CurrentItem.Question.ScenarioTitle}" Style="{StaticResource Text.Title}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+              <TextBox IsReadOnly="True" BorderThickness="0" Background="Transparent" Padding="0"
+                       TextWrapping="Wrap" Text="{Binding Simulator.CurrentItem.Question.ScenarioContext, Mode=OneWay}"
+                       FontSize="{Binding Simulator.ExamFontSize}" Foreground="{DynamicResource Brush.Text}"/>
+
+              <Border Margin="0,16,0,0" CornerRadius="{StaticResource Radius.Md}" Background="{DynamicResource Brush.CodeBg}"
+                      BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" Padding="14"
+                      Visibility="{Binding Simulator.CurrentItem.Question.HasCodeSnippet, Converter={StaticResource BoolToVis}}">
+                <TextBlock Text="{Binding Simulator.CurrentItem.Question.CodeSnippet}" Style="{StaticResource Text.Code}" TextWrapping="Wrap"/>
+              </Border>
+
+              <TextBlock Text="Highlight Key Clues (Scratchpad)" FontSize="12" FontWeight="SemiBold"
+                         Foreground="{DynamicResource Brush.TextMuted}" Margin="0,24,0,6"/>
+              <TextBox Text="{Binding Simulator.CurrentItem.HighlightNote, UpdateSourceTrigger=PropertyChanged}"
+                       AcceptsReturn="True" TextWrapping="Wrap" MinHeight="64" Padding="10,8"
+                       VerticalContentAlignment="Top" Background="{DynamicResource Brush.HighlightMarker}"
+                       BorderBrush="{DynamicResource Brush.Border}" Tag="Jot key constraints, dates, or limits from this scenario..."/>
+            </StackPanel>
+          </ScrollViewer>
+
+          <Rectangle Grid.Column="1" Fill="{DynamicResource Brush.Border}"/>
+
+          <!-- Right Pane: Stem & Options (with Strikethrough!) -->
+          <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto" Padding="24" Background="{DynamicResource Brush.Bg}">
+            <StackPanel>
+              <Border CornerRadius="{StaticResource Radius.Pill}" Background="{DynamicResource Brush.WarningSoft}"
+                      Padding="10,4" HorizontalAlignment="Left" Margin="0,0,0,12"
+                      Visibility="{Binding Simulator.CurrentItem.Question.IsMultiSelect, Converter={StaticResource BoolToVis}}">
+                <TextBlock Text="{Binding Simulator.CurrentItem.Question.TypeBadge}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource Brush.Warning}"/>
+              </Border>
+
+              <TextBlock Text="{Binding Simulator.CurrentItem.Question.Stem}"
+                         FontSize="{Binding Simulator.ExamFontSize}" FontWeight="SemiBold"
+                         LineHeight="24" TextWrapping="Wrap" Margin="0,0,0,18"/>
+
+              <ItemsControl ItemsSource="{Binding Simulator.CurrentItem.Options}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Grid Margin="0,0,0,10">
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                      </Grid.ColumnDefinitions>
+                      <Button Grid.Column="0" Padding="0" Background="Transparent" BorderThickness="0"
+                              HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"
+                              Command="{Binding DataContext.Simulator.ToggleOptionCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                              CommandParameter="{Binding}">
+                        <Border CornerRadius="{StaticResource Radius.Md}" Padding="14,12" BorderThickness="1.5">
+                          <Border.Style>
+                            <Style TargetType="Border">
+                              <Setter Property="Background" Value="{DynamicResource Brush.Surface}"/>
+                              <Setter Property="BorderBrush" Value="{DynamicResource Brush.Border}"/>
+                              <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                  <Setter Property="Background" Value="{DynamicResource Brush.AccentSoft}"/>
+                                  <Setter Property="BorderBrush" Value="{DynamicResource Brush.Accent}"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding IsRightSelection}" Value="True">
+                                  <Setter Property="Background" Value="{DynamicResource Brush.SuccessSoft}"/>
+                                  <Setter Property="BorderBrush" Value="{DynamicResource Brush.Success}"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding IsWrongSelection}" Value="True">
+                                  <Setter Property="Background" Value="{DynamicResource Brush.DangerSoft}"/>
+                                  <Setter Property="BorderBrush" Value="{DynamicResource Brush.Danger}"/>
+                                </DataTrigger>
+                              </Style.Triggers>
+                            </Style>
+                          </Border.Style>
+                          <StackPanel>
+                            <DockPanel>
+                              <Border Width="26" Height="26" CornerRadius="13" Background="{DynamicResource Brush.SurfaceSunken}"
+                                      BorderBrush="{DynamicResource Brush.BorderStrong}" BorderThickness="1"
+                                      Margin="0,0,12,0" VerticalAlignment="Top">
+                                <TextBlock Text="{Binding Id}" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                              </Border>
+                              <TextBlock Text="{Binding Text}" TextWrapping="Wrap" LineHeight="21"
+                                         FontSize="{Binding DataContext.Simulator.ExamFontSize, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                         VerticalAlignment="Center">
+                                <TextBlock.Style>
+                                  <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                      <DataTrigger Binding="{Binding IsStriked}" Value="True">
+                                        <Setter Property="TextDecorations" Value="Strikethrough"/>
+                                        <Setter Property="Opacity" Value="0.45"/>
+                                      </DataTrigger>
+                                    </Style.Triggers>
+                                  </Style>
+                                </TextBlock.Style>
+                              </TextBlock>
+                            </DockPanel>
+                            <TextBlock Text="{Binding Explanation}" TextWrapping="Wrap" Margin="38,8,0,0"
+                                       FontSize="12.5" Foreground="{DynamicResource Brush.TextMuted}"
+                                       Visibility="{Binding ShowResult, Converter={StaticResource BoolToVis}}"/>
+                          </StackPanel>
+                        </Border>
+                      </Button>
+
+                      <!-- Strikethrough elimination toggle -->
+                      <Button Grid.Column="1" Width="34" MinHeight="34" Padding="0" Margin="6,0,0,0"
+                              VerticalAlignment="Center" Style="{StaticResource Button.Ghost}"
+                              ToolTip="Strikethrough option (process of elimination)"
+                              Command="{Binding DataContext.Simulator.ToggleStrikeCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                              CommandParameter="{Binding}">
+                        <Path Style="{StaticResource Icon.Sm}" Data="{StaticResource Icon.Strike}"/>
+                      </Button>
+                    </Grid>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+
+              <!-- Rationale in AnswerReview -->
+              <Border Margin="0,12,0,0" CornerRadius="{StaticResource Radius.Md}" Padding="16"
+                      Background="{DynamicResource Brush.Surface}" BorderBrush="{DynamicResource Brush.BorderStrong}" BorderThickness="1"
+                      Visibility="{Binding Simulator.IsAnswerReview, Converter={StaticResource BoolToVis}}">
+                <StackPanel>
+                  <TextBlock FontWeight="Bold" Foreground="{DynamicResource Brush.Accent}" Margin="0,0,0,4">
+                    <Run Text="Correct Answer: "/><Run Text="{Binding Simulator.CurrentItem.Question.CorrectDisplay, Mode=OneWay}"/>
+                  </TextBlock>
+                  <TextBlock Text="{Binding Simulator.CurrentItem.Question.Rationale}" TextWrapping="Wrap" LineHeight="20"/>
+                </StackPanel>
+              </Border>
+            </StackPanel>
+          </ScrollViewer>
+        </Grid>
+
+        <!-- ITEM REVIEW SCREEN (Pearson VUE Summary) -->
+        <DockPanel Margin="28" Visibility="{Binding Simulator.IsReview, Converter={StaticResource BoolToVis}}">
+          <DockPanel DockPanel.Dock="Top" Margin="0,0,0,18">
+            <StackPanel>
+              <TextBlock Text="Item Review Screen" Style="{StaticResource Text.Display}"/>
+              <TextBlock Style="{StaticResource Text.Muted}" Margin="0,4,0,0">
+                <Run Text="Answered: "/><Run Text="{Binding Simulator.AnsweredCount, Mode=OneWay}" FontWeight="Bold"/>
+                <Run Text="   ·   Incomplete: "/><Run Text="{Binding Simulator.UnansweredCount, Mode=OneWay}" FontWeight="Bold"/>
+                <Run Text="   ·   Flagged: "/><Run Text="{Binding Simulator.FlaggedCount, Mode=OneWay}" FontWeight="Bold"/>
+              </TextBlock>
+            </StackPanel>
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
+              <Button Style="{StaticResource Button.Secondary}" Margin="0,0,8,0" Command="{Binding Simulator.ResumeActiveCommand}" Content="Return to Exam"/>
+              <Button Style="{StaticResource Button.Primary}" Command="{Binding Simulator.ConfirmSubmitCommand}" Content="End Exam &amp; Score"/>
+            </StackPanel>
+          </DockPanel>
+
+          <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,14">
+            <Button Style="{StaticResource Button.Soft}" Margin="0,0,8,0" Command="{Binding Simulator.SetReviewFilterCommand}" CommandParameter="All" Content="All Items"/>
+            <Button Style="{StaticResource Button.Secondary}" Margin="0,0,8,0" Command="{Binding Simulator.SetReviewFilterCommand}" CommandParameter="Flagged" Content="Flagged Only"/>
+            <Button Style="{StaticResource Button.Secondary}" Command="{Binding Simulator.SetReviewFilterCommand}" CommandParameter="Unanswered" Content="Incomplete Only"/>
+          </StackPanel>
+
+          <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <ItemsControl ItemsSource="{Binding Simulator.FilteredReviewItems}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Button Width="165" Height="64" Margin="0,0,10,10" Padding="12,8" HorizontalContentAlignment="Left"
+                          Command="{Binding DataContext.Simulator.JumpToCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                          CommandParameter="{Binding Index}">
+                    <StackPanel>
+                      <DockPanel>
+                        <TextBlock FontWeight="Bold" FontSize="13">
+                          <Run Text="Q"/><Run Text="{Binding Number, Mode=OneWay}"/>
+                        </TextBlock>
+                        <TextBlock DockPanel.Dock="Right" Text="{Binding SelectedDisplay}" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource Brush.Accent}" HorizontalAlignment="Right"/>
+                      </DockPanel>
+                      <TextBlock Text="{Binding StatusLabel}" FontSize="11.5" Foreground="{DynamicResource Brush.TextMuted}" Margin="0,4,0,0"/>
+                    </StackPanel>
+                  </Button>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </ScrollViewer>
+        </DockPanel>
+
+        <!-- NAVIGATOR DRAWER OVERLAY -->
+        <Border HorizontalAlignment="Left" Width="310" Background="{DynamicResource Brush.Surface}"
+                BorderBrush="{DynamicResource Brush.BorderStrong}" BorderThickness="0,0,1,0" Padding="16"
+                Visibility="{Binding Simulator.IsNavigatorOpen, Converter={StaticResource BoolToVis}}">
+          <DockPanel>
+            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+              <TextBlock Text="Question Navigator" Style="{StaticResource Text.Subtitle}"/>
+              <Button DockPanel.Dock="Right" Style="{StaticResource Button.Ghost}" MinHeight="28" Padding="8,0"
+                      Command="{Binding Simulator.ToggleNavigatorCommand}" Content="Close"/>
+            </DockPanel>
+            <TextBlock DockPanel.Dock="Top" Style="{StaticResource Text.Caption}" Margin="0,0,0,12">
+              <Run Text="Answered: "/><Run Text="{Binding Simulator.AnsweredCount, Mode=OneWay}" FontWeight="Bold"/>
+              <Run Text=" · Flagged: "/><Run Text="{Binding Simulator.FlaggedCount, Mode=OneWay}" FontWeight="Bold"/>
+            </TextBlock>
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+              <ItemsControl ItemsSource="{Binding Simulator.Items}">
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate><UniformGrid Columns="5"/></ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Button Margin="3" Height="38" MinHeight="38" Padding="0"
+                            Command="{Binding DataContext.Simulator.JumpToCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                            CommandParameter="{Binding Index}">
+                      <Border CornerRadius="{StaticResource Radius.Sm}" BorderThickness="1.5">
+                        <Border.Style>
+                          <Style TargetType="Border">
+                            <Setter Property="Background" Value="{DynamicResource Brush.SurfaceSunken}"/>
+                            <Setter Property="BorderBrush" Value="{DynamicResource Brush.Border}"/>
+                            <Style.Triggers>
+                              <DataTrigger Binding="{Binding IsAnswered}" Value="True">
+                                <Setter Property="Background" Value="{DynamicResource Brush.AccentSoft}"/>
+                                <Setter Property="BorderBrush" Value="{DynamicResource Brush.Accent}"/>
+                              </DataTrigger>
+                              <DataTrigger Binding="{Binding IsFlagged}" Value="True">
+                                <Setter Property="Background" Value="{DynamicResource Brush.FlaggedSoft}"/>
+                                <Setter Property="BorderBrush" Value="{DynamicResource Brush.Flagged}"/>
+                              </DataTrigger>
+                            </Style.Triggers>
+                          </Style>
+                        </Border.Style>
+                        <TextBlock Text="{Binding Number}" FontWeight="SemiBold" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                      </Border>
+                    </Button>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </ScrollViewer>
+          </DockPanel>
+        </Border>
+
+        <!-- FLOATING DIGITAL WHITEBOARD -->
+        <controls:WhiteboardControl x:Name="WhiteboardOverlay"
+                                    Width="560" Height="420" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="20"
+                                    Visibility="{Binding Simulator.IsWhiteboardOpen, Converter={StaticResource BoolToVis}}"/>
+      </Grid>
+    </DockPanel>
+
+    <!-- ==================== PHASE 4: SCALED SCORE REPORT ==================== -->
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Visibility="{Binding Simulator.IsReport, Converter={StaticResource BoolToVis}}">
+      <StackPanel Margin="36,30,36,40" MaxWidth="900" HorizontalAlignment="Center">
+        <Border CornerRadius="{StaticResource Radius.Lg}" Background="{DynamicResource Brush.Surface}"
+                BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" Padding="32" Margin="0,0,0,22">
+          <StackPanel>
+            <DockPanel Margin="0,0,0,18">
+              <StackPanel>
+                <TextBlock Text="SIMULATED PEARSON VUE SCORE REPORT" Style="{StaticResource Text.Caption}" FontWeight="SemiBold"/>
+                <TextBlock Text="{Binding Simulator.ExamTitle}" Style="{StaticResource Text.Title}" Margin="0,4,0,0"/>
+                <TextBlock Text="{Binding Simulator.LastReport.DateDisplay}" Style="{StaticResource Text.Caption}" Margin="0,2,0,0"/>
+              </StackPanel>
+              <Border DockPanel.Dock="Right" CornerRadius="{StaticResource Radius.Pill}" Padding="20,8" VerticalAlignment="Center"
+                      Background="{Binding Simulator.LastReport.Passed, Converter={StaticResource PassBrush}}">
+                <TextBlock Text="{Binding Simulator.LastReport.ResultBadge}" FontSize="16" FontWeight="Bold" Foreground="White"/>
+              </Border>
+            </DockPanel>
+
+            <UniformGrid Columns="3" Margin="0,0,0,18">
+              <StackPanel>
+                <TextBlock Text="Scaled Score (100–1000)" Style="{StaticResource Text.Caption}"/>
+                <TextBlock Text="{Binding Simulator.LastReport.ScaledScore}" Style="{StaticResource Text.Figure}" FontSize="40" FontWeight="Bold" Foreground="{DynamicResource Brush.Accent}"/>
+              </StackPanel>
+              <StackPanel>
+                <TextBlock Text="Passing Threshold" Style="{StaticResource Text.Caption}"/>
+                <TextBlock Text="{Binding Simulator.ReportPassThreshold}" Style="{StaticResource Text.Figure}" FontSize="28" FontWeight="SemiBold" Margin="0,8,0,0"/>
+              </StackPanel>
+              <StackPanel>
+                <TextBlock Text="Raw Accuracy &amp; Time" Style="{StaticResource Text.Caption}"/>
+                <TextBlock Style="{StaticResource Text.Figure}" FontSize="22" FontWeight="SemiBold" Margin="0,10,0,0">
+                  <Run Text="{Binding Simulator.LastReport.CorrectCount, Mode=OneWay}"/><Run Text=" / "/><Run Text="{Binding Simulator.LastReport.TotalQuestions, Mode=OneWay}"/>
+                  <Run Text=" · " Foreground="{DynamicResource Brush.TextFaint}"/><Run Text="{Binding Simulator.LastReport.DurationDisplay, Mode=OneWay}" Foreground="{DynamicResource Brush.TextMuted}"/>
+                </TextBlock>
+              </StackPanel>
+            </UniformGrid>
+
+            <ProgressBar Minimum="100" Maximum="1000" Value="{Binding Simulator.LastReport.ScaledScore, Mode=OneWay}" Height="12" Margin="0,0,0,8"/>
+            <TextBlock Text="Note: Real Anthropic exams include 10 unscored pretest items out of 70. All items in this simulation are scored for clear readiness tracking."
+                       Style="{StaticResource Text.Caption}" TextWrapping="Wrap"/>
+          </StackPanel>
+        </Border>
+
+        <Border CornerRadius="{StaticResource Radius.Lg}" Background="{DynamicResource Brush.Surface}"
+                BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" Padding="24" Margin="0,0,0,22">
+          <StackPanel>
+            <TextBlock Text="Domain Performance Breakdown" Style="{StaticResource Text.Subtitle}" Margin="0,0,0,14"/>
+            <ItemsControl ItemsSource="{Binding Simulator.ReportDomains}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <StackPanel Margin="0,0,0,12">
+                    <DockPanel Margin="0,0,0,4">
+                      <TextBlock FontWeight="Medium">
+                        <Run Text="{Binding DomainId, Mode=OneWay}" FontWeight="Bold" Foreground="{DynamicResource Brush.Accent}"/>
+                        <Run Text=" — "/><Run Text="{Binding DomainName, Mode=OneWay}"/>
+                      </TextBlock>
+                      <TextBlock DockPanel.Dock="Right" HorizontalAlignment="Right" Style="{StaticResource Text.Figure}" FontSize="12.5">
+                        <Run Text="{Binding Percent, Mode=OneWay}" FontWeight="Bold"/><Run Text="% (" Foreground="{DynamicResource Brush.TextMuted}"/>
+                        <Run Text="{Binding Correct, Mode=OneWay}" Foreground="{DynamicResource Brush.TextMuted}"/><Run Text="/" Foreground="{DynamicResource Brush.TextMuted}"/><Run Text="{Binding Total, Mode=OneWay}" Foreground="{DynamicResource Brush.TextMuted}"/><Run Text=")" Foreground="{DynamicResource Brush.TextMuted}"/>
+                      </TextBlock>
+                    </DockPanel>
+                    <ProgressBar Minimum="0" Maximum="100" Value="{Binding Percent, Mode=OneWay}" Height="8"/>
+                  </StackPanel>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </Border>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+          <Button Style="{StaticResource Button.Primary}" MinWidth="190" Height="44" Margin="0,0,12,0"
+                  Command="{Binding Simulator.StartAnswerReviewCommand}" Content="Review All Answers &amp; Rationales"/>
+          <Button Style="{StaticResource Button.Secondary}" MinWidth="150" Height="44"
+                  Command="{Binding Simulator.ReturnToSetupCommand}" Content="New Mock Exam"/>
+        </StackPanel>
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

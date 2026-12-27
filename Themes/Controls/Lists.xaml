@@ -1,0 +1,129 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ResourceDictionary.MergedDictionaries>
+    <ResourceDictionary Source="/Themes/Tokens/Metrics.xaml"/>
+    <ResourceDictionary Source="/Themes/Tokens/Typography.xaml"/>
+    <ResourceDictionary Source="/Themes/Controls/Buttons.xaml"/>
+  </ResourceDictionary.MergedDictionaries>
+  <Style x:Key="List.Item" TargetType="ListBoxItem">
+    <Setter Property="OverridesDefaultStyle" Value="True"/>
+    <Setter Property="FocusVisualStyle" Value="{StaticResource Focus.Collection}"/>
+    <Setter Property="Padding" Value="12,10"/>
+    <Setter Property="Margin" Value="0,2"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="Foreground" Value="{DynamicResource Brush.Text}"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ListBoxItem">
+          <Grid>
+            <Border x:Name="Sel" CornerRadius="{StaticResource Radius.Sm}" Background="{DynamicResource Brush.AccentSoft}" Opacity="0"/>
+            <Border x:Name="State" CornerRadius="{StaticResource Radius.Sm}" Background="{DynamicResource Brush.StateLayer}" Opacity="0"/>
+            <Border x:Name="Bar" Width="3" HorizontalAlignment="Left" Margin="0,8" CornerRadius="2"
+                    Background="{DynamicResource Brush.Accent}" Opacity="0"/>
+            <ContentPresenter Margin="{TemplateBinding Padding}"/>
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="State" Property="Opacity" Value="0.045"/>
+            </Trigger>
+            <Trigger Property="IsSelected" Value="True">
+              <Setter TargetName="Sel" Property="Opacity" Value="1"/>
+              <Setter TargetName="Bar" Property="Opacity" Value="1"/>
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style x:Key="List.Modern" TargetType="ListBox">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="BorderThickness" Value="0"/>
+    <Setter Property="ItemContainerStyle" Value="{StaticResource List.Item}"/>
+    <Setter Property="ScrollViewer.CanContentScroll" Value="True"/>
+    <Setter Property="VirtualizingPanel.IsVirtualizing" Value="True"/>
+    <Setter Property="VirtualizingPanel.VirtualizationMode" Value="Recycling"/>
+    <Setter Property="VirtualizingPanel.ScrollUnit" Value="Pixel"/>
+  </Style>
+
+  <Style TargetType="ProgressBar">
+    <Setter Property="OverridesDefaultStyle" Value="True"/>
+    <Setter Property="Height" Value="8"/>
+    <Setter Property="Background" Value="{DynamicResource Brush.SurfaceSunken}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Brush.Accent}"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ProgressBar">
+          <Grid x:Name="PART_Track" ClipToBounds="True">
+            <Border CornerRadius="4" Background="{TemplateBinding Background}"/>
+            <Border x:Name="PART_Indicator" HorizontalAlignment="Left" CornerRadius="4"
+                    Background="{TemplateBinding Foreground}"/>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style TargetType="ToolTip">
+    <Setter Property="OverridesDefaultStyle" Value="True"/>
+    <Setter Property="HasDropShadow" Value="False"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ToolTip">
+          <Border CornerRadius="{StaticResource Radius.Sm}" Background="{DynamicResource Brush.Text}" Padding="9,5" Margin="4">
+            <ContentPresenter TextElement.Foreground="{DynamicResource Brush.Surface}"
+                              TextElement.FontSize="{StaticResource Type.Caption}"
+                              TextElement.FontFamily="{StaticResource Font.UI}"/>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style TargetType="ContextMenu">
+    <Setter Property="OverridesDefaultStyle" Value="True"/>
+    <Setter Property="HasDropShadow" Value="False"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ContextMenu">
+          <Grid Margin="8,4,8,12">
+            <Border CornerRadius="{StaticResource Radius.Md}" Background="{DynamicResource Brush.Surface}" Effect="{StaticResource Elevation.2}"/>
+            <Border CornerRadius="{StaticResource Radius.Md}" Background="{DynamicResource Brush.Surface}"
+                    BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" Padding="4" MinWidth="160">
+              <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Cycle"/>
+            </Border>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style TargetType="MenuItem">
+    <Setter Property="OverridesDefaultStyle" Value="True"/>
+    <Setter Property="Foreground" Value="{DynamicResource Brush.Text}"/>
+    <Setter Property="FontFamily" Value="{StaticResource Font.UI}"/>
+    <Setter Property="FontSize" Value="13"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="MenuItem">
+          <Grid x:Name="Root" Background="Transparent" MinHeight="32">
+            <Border x:Name="State" CornerRadius="{StaticResource Radius.Sm}" Background="{DynamicResource Brush.StateLayer}" Opacity="0"/>
+            <DockPanel Margin="10,0">
+              <TextBlock DockPanel.Dock="Right" Text="{TemplateBinding InputGestureText}" Margin="20,0,0,0"
+                         VerticalAlignment="Center" Foreground="{DynamicResource Brush.TextFaint}"/>
+              <ContentPresenter ContentSource="Header" RecognizesAccessKey="True" VerticalAlignment="Center"/>
+            </DockPanel>
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsHighlighted" Value="True">
+              <Setter TargetName="State" Property="Opacity" Value="0.06"/>
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter TargetName="Root" Property="Opacity" Value="0.4"/>
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+</ResourceDictionary>
