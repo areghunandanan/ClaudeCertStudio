@@ -1,0 +1,56 @@
+[
+  {
+    "examCode": "CCAO-F",
+    "title": "Claude Certified Associate – Foundations",
+    "shortTitle": "Associate Foundations",
+    "blueprintVersion": "v1.1",
+    "totalQuestions": 70,
+    "scoredQuestions": 60,
+    "unscoredQuestions": 10,
+    "timeLimitMinutes": 120,
+    "passingScore": 720,
+    "scoreScaleMin": 100,
+    "scoreScaleMax": 1000,
+    "feeUsd": 99,
+    "validityMonths": 12,
+    "deliveryPlatform": "Pearson VUE (OnVUE / Test Center)",
+    "retakePolicy": "14 days (1st retry), 30 days (2nd), 90 days (3rd). Max 4 attempts per rolling 12 months.",
+    "targetAudience": "Non-technical professionals, consultants, analysts, marketers, and project leads using Claude for workplace workflows.",
+    "domains": [
+      { "id": "D1", "name": "Output Evaluation and Quality Control", "weightPercent": 20, "description": "Verifying accuracy, catching hallucinations and silent failures, assessing grounding, tone, bias, and completeness." },
+      { "id": "D2", "name": "Workflow Design and Integration", "weightPercent": 18, "description": "Designing repeatable Claude workflows, delegation boundaries, human-in-the-loop checkpoints, and stakeholder communication." },
+      { "id": "D3", "name": "Responsible Use, Data Protection, and Governance", "weightPercent": 17, "description": "Use-case appropriateness, PII/confidential data protection, compliance, incident response, and AI Fluency diligence." },
+      { "id": "D4", "name": "Task Definition and Prompting", "weightPercent": 15, "description": "Translating business goals into clear prompts, constraints, few-shot examples, task decomposition, and diagnosis." },
+      { "id": "D5", "name": "Capability, Model, and Context Selection", "weightPercent": 15, "description": "Matching model tiers and product surfaces (Chat, Projects, Artifacts, Research) to speed, cost, and context needs." },
+      { "id": "D6", "name": "Configuration and Knowledge Management", "weightPercent": 15, "description": "Managing Claude Projects, standing instructions, Skills, version-controlled knowledge files, and connectors." }
+    ]
+  },
+  {
+    "examCode": "CCDV-F",
+    "title": "Claude Certified Developer – Foundations",
+    "shortTitle": "Developer Foundations",
+    "blueprintVersion": "v1.1",
+    "totalQuestions": 70,
+    "scoredQuestions": 60,
+    "unscoredQuestions": 10,
+    "timeLimitMinutes": 120,
+    "passingScore": 720,
+    "scoreScaleMin": 100,
+    "scoreScaleMax": 1000,
+    "feeUsd": 125,
+    "validityMonths": 12,
+    "deliveryPlatform": "Pearson VUE (OnVUE / Test Center)",
+    "retakePolicy": "14 days (1st retry), 30 days (2nd), 90 days (3rd). Max 4 attempts per rolling 12 months.",
+    "targetAudience": "Software engineers, backend developers, and AI builders creating production applications, agents, and MCP integrations with Claude.",
+    "domains": [
+      { "id": "D1", "name": "Agents and Workflows", "weightPercent": 17, "description": "Workflows vs. autonomous agents, orchestrator-subagent patterns, Claude Agent SDK, and PreToolUse/PostToolUse hooks." },
+      { "id": "D2", "name": "Applications and Integration", "weightPercent": 20, "description": "Messages API, streaming, stop_reason, vision, extended thinking, Message Batches API, retries, and SDLC integration." },
+      { "id": "D3", "name": "Claude Code", "weightPercent": 8, "description": "Repository initialization, hierarchical CLAUDE.md files, settings.json scopes, slash commands, permissions, and headless CI mode." },
+      { "id": "D4", "name": "Eval, Testing, and Debugging", "weightPercent": 10, "description": "Golden-set evals, code/model/human graders, regression testing, trace analysis, and failure-mode isolation." },
+      { "id": "D5", "name": "Model Selection and Optimization", "weightPercent": 12, "description": "Tokenization, context limits, Opus/Sonnet/Haiku trade-offs, prompt caching, and cost/latency optimization." },
+      { "id": "D6", "name": "Prompt and Context Engineering", "weightPercent": 15, "description": "System prompts, XML delimiters, few-shot examples, structured JSON outputs, and conversation context trimming." },
+      { "id": "D7", "name": "Security and Safety", "weightPercent": 8, "description": "Prompt injection mitigation, untrusted data isolation, least-privilege tool scoping, secret management, and runtime guardrails." },
+      { "id": "D8", "name": "Tools and MCP", "weightPercent": 10, "description": "Custom tool JSON schemas, tool_choice, MCP server architecture (tools/resources/prompts), stdio vs. Streamable HTTP transports." }
+    ]
+  }
+]
